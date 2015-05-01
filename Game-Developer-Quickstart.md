@@ -96,7 +96,7 @@ The folder structure you need to create looks like this (folders are blue). Don'
 When you're done, your root should have the folders "game" and "launcher" in it, with a couple of subfolders inside them.
 
 
-### Uploading your game
+### 1.4 Uploading your game
 At this point, you should have a full folder structure in your server. Wonderful!
 Now, identify the platform target you want to publish your game to - there should be four folders in /game, each serving a platform.
 
@@ -108,6 +108,7 @@ Now, identify the platform target you want to publish your game to - there shoul
 Let's say we want to upload a 64-bit version of your game. Keep your files at the ready!
 What we need to do first is configure your local copy with some additional files.
 
+#### 1.4 Extra Files
 Open the folder where you keep your copy that you want to distribute to your users. There, create a file named GameVersion.txt. Open it - here, we'll add a useful version to your game which Launchpad will be aware of. Every time you want to update the version your customers have, you'll need to change this file and increase the version inside it.
 
 The contents of the file should be a single line, matching this pattern:
@@ -116,5 +117,19 @@ The contents of the file should be a single line, matching this pattern:
 
 For example, the contents of a GameVersion could look like this:
 ![Game Version](http://i.imgur.com/yOswicr.png)
+
+There's a major version of 1, a minor version of 1, and an optional build number of 0. The revision number has been skipped. If I wanted to update this game, I could upload a new version of binaries and change the version to something higher, like 1.2.0, 1.1.0.1, or 1.1.2.
+
+Next, we need to generate a manifest for your game. 
+
+
+##### 1.4.1 Windows
+Download this little app: STUB:WindowsManifestUtil
+
+##### 1.4.2 Linux or Mac
+Download this little app: STUB:UnixManifestUtil
+
+
+
 
 ### Final touches
