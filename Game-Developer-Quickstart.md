@@ -93,4 +93,28 @@ Now you need to create a couple of folders which Launchpad will be expecting. Do
 The folder structure you need to create looks like this (folders are blue). Don't create the "ftp" folder - that's the root folder of your FTP server:
 ![Serverside Folder Structure](http://i.imgur.com/2rdvMrC.png)
 
-When you're done, your root should have the folders "game" and "launcher" in it.
+When you're done, your root should have the folders "game" and "launcher" in it, with a couple of subfolders inside them.
+
+
+### Uploading your game
+At this point, you should have a full folder structure in your server. Wonderful!
+Now, identify the platform target you want to publish your game to - there should be four folders in /game, each serving a platform.
+
+    /game/Linux
+    /game/Mac
+    /game/Win32
+    /game/Win64
+
+Let's say we want to upload a 64-bit version of your game. Keep your files at the ready!
+What we need to do first is configure your local copy with some additional files.
+
+Open the folder where you keep your copy that you want to distribute to your users. There, create a file named GameVersion.txt. Open it - here, we'll add a useful version to your game which Launchpad will be aware of. Every time you want to update the version your customers have, you'll need to change this file and increase the version inside it.
+
+The contents of the file should be a single line, matching this pattern:
+
+   [major].[minor].(build(.revision))
+
+For example, the contents of a GameVersion could look like this:
+![Game Version](http://i.imgur.com/yOswicr.png)
+
+### Final touches
