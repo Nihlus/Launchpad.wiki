@@ -50,6 +50,34 @@ After this, restart vsftpd. The command should be similar to this:
 You should now have an FTP server installed.
 
 ##### 1.2.2 File Structure
-Head over to /srv/ftp
+Head over to /srv/ftp - we need to create a couple of folders here which Launchpad will be expecting.
+
+Run these commands in /srv/ftp:
+
+    mkdir game
+    mkdir game/Win64
+    mkdir game/Win32
+    mkdir game/Linux
+    mkdir game/Mac
+    mkdir game/Win64/bin
+    mkdir game/Win32/bin
+    mkdir game/Linux/bin
+    mkdir game/Mac/bin
+    mkdir launcher
+    mkdir launcher/bin
+
+    chown -R root:ftp game
+    chown -R root:ftp launcher
+    
+    #vsftpd will fail voluntarily if the FTP root is writable, if we're jailing users.
+    chmod ugo-w /srv/ftp
+
+    chmod -R g+rwX game
+    chmod -R o+r game
+    chmod -R g+rwX launcher
+    chmod -R o+r launcher
+
+This should create a folder structure which looks like this, excluding a couple of files:
+![Serverside Folder Structure](http://i.imgur.com/2rdvMrC.png)
 
 #### 1.3 Non-Debian (Windows)
