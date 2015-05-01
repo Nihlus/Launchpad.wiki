@@ -2,7 +2,7 @@ Welcome to the Launchpad wiki! Here, you can learn the ins and outs of Launchpad
 
 
 Are you a game developer, interested in using Launchpad for your product?
-Start here: [[Game Developer Quickstart|dev-quickstart]]
+Start here: [[Game Developer Quickstart|Game-Developer-Quickstart]]
 
 Are you a developer, interested in helping out or extending Launchpad?
 Start here: [[Launchpad Structure Quickstart|launchpad-quickstart]]
