@@ -1,12 +1,12 @@
 Legal stuff! It can be a real nightmare sometimes. Without further ado, here's what you can and can't do:
 
 Human-readable version:
-* You can edit Launchpad as much as you want to.
-* You can redistribute Launchpad as much as you want to.
-* You can sell Launchpad as a part of your product.
-* You have to attribute the launcher to me, the creator of the software. Including the license below counts!
-* You can pick your nose in public (but I wouldn't advise it)
-* You CAN'T sell Launchpad on its own, either as a derived version or as-is. Not OK :(
+* You may edit Launchpad as much as you want to.
+* You may redistribute Launchpad as much as you want to.
+* You may sell Launchpad as a part of your product.
+* You have to attribute the launcher to me, the creator of the software. Including the license below with your product counts.
+* You may pick your nose in public (but I wouldn't advise it)
+* You MAY NOT sell Launchpad on its own, either as a derived version or as-is. Not OK :(
 
 While the final clause is not a part of the MIT license, it is part of my conditions. Please respect it - my intention is to prevent people just reselling the launcher without any game or experience attached to it, not to prevent game developers from using my software.  
 
