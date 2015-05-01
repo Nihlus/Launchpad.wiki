@@ -9,7 +9,7 @@ Let's begin with a quick inventory of thing's you'll need before we begin.
 
 Once you have all of these things, we can begin setting you up with a live copy of Launchpad.
 
-## Setting up your server
+## 1. Setting up your server
 First of all, we're going to set up the file structure for your server. This will be more or less complicated depending on whether or not you have a Debian-based server. It shouldn't take more than a few minutes either way, but Debian is simpler. Debian systems include Debian, Ubuntu, Linux Mint and KNOPPIX to name a few.
 
 #### 1.1 Debian
@@ -27,6 +27,7 @@ Once the script has finished, you're ready to start uploading your game! Everyth
 #### 1.2 Non-Debian (Linux)
 Not using Debian? That's fine, although you will need to do some work manually.
 
+##### 1.2.1 FTP Server
 Start off by installing an FTP server of your choice. I'm going to use vsftpd, as it's simple and secure (well, as secure as FTP can be, but security isn't very important in our case).
 
 If you're running a distro with yum as its primary package manager, you can install it like this:
@@ -47,4 +48,8 @@ After this, restart vsftpd. The command should be similar to this:
    ~# /sbin/service vsftpd restart
 
 You should now have an FTP server installed.
+
+##### 1.2.2 File Structure
+Head over to /srv/ftp
+
 #### 1.3 Non-Debian (Windows)
