@@ -38,7 +38,7 @@ Once this is done, you'll need to edit some of its settings. Head into /etc/, wh
 
     anonymous_enable=YES
     write_enable=YES
-    local_umask=1022
+    local_umask=022
     anon_upload_enable=NO
 
 If any of the options are prefixed with a hash (#), remove it. The hash comments out the line, making it ineffective.
@@ -88,7 +88,7 @@ Hoo boy. There are tons and tons of servers out there for Windows, and I can't r
 
 Once you've found some server software, create at least one user account with write permission on the server, and allow anonymous users to download files.
 
-#### 1.3.2 Folder Structure
+##### 1.3.2 Folder Structure
 Now you need to create a couple of folders which Launchpad will be expecting. Don't skip any of them!
 The folder structure you need to create looks like this (folders are blue). Don't create the "ftp" folder - that's the root folder of your FTP server:
 ![Serverside Folder Structure](http://i.imgur.com/2rdvMrC.png)
@@ -122,14 +122,69 @@ There's a major version of 1, a minor version of 1, and an optional build number
 
 Next, we need to generate a manifest for your game. 
 
+The purpose of the manifest is to provide a way for the launcher to know what should and shouldn't be in a complete installation of your game by way of relative paths, MD5 hashes and size data. It will download everything in the manifest as a local installation for your customer.
 
-##### 1.4.1 Windows
-Download this little app: STUB:WindowsManifestUtil
+To generate a manifest, download this little app: STUB:ManifestUtil
 
-##### 1.4.2 Linux or Mac
-Download this little app: STUB:UnixManifestUtil
+Open it up. You should see a simple interface where you can choose a folder. Select the folder containing your game binaries and GameVersion.txt. Keep in mind that once you've generated the manifest, you can't add files to this folder.
+
+Hit OK, and the manifest should start generating. It will end up as two files on the same level as your game folder.
+
+    .
+    <YourGameFolder>
+    LauncherManifest.txt
+    LauncherManifest.checksum
 
 
+You now have everything you need to upload your game! 
+
+Open the server with an FTP client of your choice, and navigate to /game/Win64/ (or whichever platform is applicable to you. There should be a single folder named "bin" here. Upload all of the files inside your game folder to this folder - make sure you get the files and not the folder itself.
+
+Then, upload the two manifest files to the same level as the bin folder. The final result should be three items in Win64 (or which platform is applicable) - one "bin" folder with your game in it, and two manifest files.
 
 
 ### Final touches
+You're almost done - props for sticking with me this far!
+Head into /launcher - it should be right next to /game. Inside it, you'll find a single folder - "bin".
+If you plan on distributing your own version of Launchpad to your users (perhaps with some additional code, a stylized UI, a login system etc), this is where you'll be placing files. You can read more about that in [[Distributing Launchpad Yourself|Distributing-Launchpad-Yourself]].
+
+What we're doing here is creating a changelog for your game! The changelog is a .html file which resides next to this bin folder. You can put anything in it, and it'll automatically be shown to your users in the launcher. Neat!
+
+You can download a very simple sample changelog here: ftp://directorate.asuscomm.com/launcher/changelog.html
+
+
+##2. Setting up Launchpad
+Our final step is to get a working copy of Launchpad hooked up to the server. If you download a prepackaged binary version of Launchpad, you can start editing the config files right away. If you compiled it from source, start it and say no to the startup dialog - it'll generate the config files for you.
+
+If you've followed this guide to the letter so far, there are only a few changes you need to make. Open up the folder with binaries.
+
+Open the folder named "Config" in Launchpad's folder. Inside it, you will find a single file named "LauncherConfig.ini".
+
+Opening the file, you should find something matching or at least very close to this:
+
+    [Local]
+    LauncherVersion = 0.1.0
+    GameName = LaunchpadExample
+    SystemTarget = Linux
+    GUID = 514385b1-5624-4b89-a158-6f2d4509fef7
+
+    [Remote]
+    FTPUsername = anonymous
+    FTPPassword = anonymous
+    FTPUrl = ftp://directorate.asuscomm.com
+
+    [Launchpad]
+    bOfficialUpdates = true
+
+In Local, change GameName to the name of your game and SystemTarget to whichever platform you are targeting (Win64, if you're following this guide). Leave the other settings as they are.
+
+In Remote, you should only need to change the FTPUrl setting to point to your server. Make sure the URL begins with ftp://, or the launcher will be sad at your shenanigans.
+
+Save and close the file.
+
+You should now have a fully functioning copy of Launchpad, ready to distribute to your users! Hooray!
+
+
+##### Further Reading:
+[[Distributing Launchpad on Debian|deb-dist]]
+[[Distributing Launchpad on Windows|win-dist]]
