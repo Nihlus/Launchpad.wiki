@@ -1,6 +1,6 @@
 So, you're a game developer who wants to dive right into using Launchpad to deploy your game. You've come to the right place!
 
-# Prelaunch Checklist
+## Prelaunch Checklist
 Let's begin with a quick inventory of thing's you'll need before we begin.
 * Launchpad binaries (Download or compile from source)
 * A copy of your game, ready to be deployed to your customers
@@ -8,3 +8,43 @@ Let's begin with a quick inventory of thing's you'll need before we begin.
 * A dynamic DNS URL or a static public IP address
 
 Once you have all of these things, we can begin setting you up with a live copy of Launchpad.
+
+## Setting up your server
+First of all, we're going to set up the file structure for your server. This will be more or less complicated depending on whether or not you have a Debian-based server. It shouldn't take more than a few minutes either way, but Debian is simpler. Debian systems include Debian, Ubuntu, Linux Mint and KNOPPIX to name a few.
+
+#### 1.1 Debian
+Start off by downloading the setup script from GitHub. You can do this manually, but it's easiest to do it via wget.
+
+    ~$ wget https://raw.githubusercontent.com/Nihlus/Launchpad/master/Scripts/launchpad-server-setup.sh
+
+After you've done this, simply make the script executable and run it as root. Follow any on-screen instructions.
+
+    ~$ chmod +x launchpad-server-setup.sh
+    ~$ sudo ./launchpad-server-setup.sh
+
+Once the script has finished, you're ready to start uploading your game! Everything the script did happened in /srv/ftp, so that's where you want to go.
+
+#### 1.2 Non-Debian (Linux)
+Not using Debian? That's fine, although you will need to do some work manually.
+
+Start off by installing an FTP server of your choice. I'm going to use vsftpd, as it's simple and secure (well, as secure as FTP can be, but security isn't very important in our case).
+
+If you're running a distro with yum as its primary package manager, you can install it like this:
+
+    ~# yum install vsftpd
+
+Once this is done, you'll need to edit some of its settings. Head into /etc/, where vsftpd stores its configuration file and open it with your editor of choice. Inside it, change these settings:
+
+    anonymous_enable=YES
+    write_enable=YES
+    local_umask=1022
+    anon_upload_enable=NO
+
+If any of the options are prefixed with a hash (#), remove it. The hash comments out the line, making it ineffective.
+
+After this, restart vsftpd. The command should be similar to this:
+
+   ~# /sbin/service vsftpd restart
+
+You should now have an FTP server installed.
+#### 1.3 Non-Debian (Windows)
