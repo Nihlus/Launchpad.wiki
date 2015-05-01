@@ -49,7 +49,7 @@ After this, restart vsftpd. The command should be similar to this:
 
 You should now have an FTP server installed.
 
-##### 1.2.2 File Structure
+##### 1.2.2 Folder Structure
 Head over to /srv/ftp - we need to create a couple of folders here which Launchpad will be expecting.
 
 Run these commands in /srv/ftp:
@@ -77,7 +77,18 @@ Run these commands in /srv/ftp:
     chmod -R g+rwX launcher
     chmod -R o+r launcher
 
-This should create a folder structure which looks like this, excluding a couple of files:
+This should create a folder structure which looks like this, excluding the couple of files:
 ![Serverside Folder Structure](http://i.imgur.com/2rdvMrC.png)
 
+The files you see above are part of Launchpad's system, but we're getting ahead of ourselves. Read on!
+
 #### 1.3 Non-Debian (Windows)
+##### 1.3.1 FTP Server
+Hoo boy. There are tons and tons of servers out there for Windows, and I can't rightly say I have any experience with any of them. Find one that you like and install it.
+
+Once you've found some server software, create at least one user account with write permission on the server, and allow anonymous users to download files.
+
+#### 1.3.2 Folder Structure
+Now you need to create a couple of folders which Launchpad will be expecting. Don't skip any of them!
+The folder structure you need to create looks like this (folders are blue):
+![Serverside Folder Structure](http://i.imgur.com/2rdvMrC.png)
