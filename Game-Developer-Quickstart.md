@@ -142,6 +142,7 @@ Open the server with an FTP client of your choice, and navigate to /game/Win64/ 
 
 Then, upload the two manifest files to the same level as the bin folder. The final result should be three items in Win64 (or which platform is applicable) - one "bin" folder with your game in it, and two manifest files.
 
+Finally, create a file named ".provides" in the platform directory. Without it, Launchpad will not download anything from the platform in question - think of it as an on/off switch for that distribution. It's excellent for when you want to upload a new version (when you'd just rename or remove the file), or if you're not ready to release yet but still want to have the files on the server. 
 
 ### Final touches
 You're almost done - props for sticking with me this far!
