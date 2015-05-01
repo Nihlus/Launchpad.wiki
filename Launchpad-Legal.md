@@ -8,13 +8,12 @@ Human-readable version:
 * You can pick your nose in public (but I wouldn't advise it)
 * You CAN'T sell Launchpad on its own, either as a derived version or as-is. Not OK :(
 
-While the final clause is not a part of the MIT license, it is part of my conditions. Please respect it - my intention is to prevent people just reselling the launcher without any game or experience attached to it, not to prevent game developers from using my software.
+While the final clause is not a part of the MIT license, it is part of my conditions. Please respect it - my intention is to prevent people just reselling the launcher without any game or experience attached to it, not to prevent game developers from using my software.  
 
-Selling Launchpad + your product = OK!
+Selling Launchpad + your product = OK!  
 Selling Launchpad = Not OK!
-
-
-Legalese version:
+  
+Legalese version:  
 
 The MIT License (MIT) 
 
