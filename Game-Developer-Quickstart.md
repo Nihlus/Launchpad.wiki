@@ -90,5 +90,7 @@ Once you've found some server software, create at least one user account with wr
 
 #### 1.3.2 Folder Structure
 Now you need to create a couple of folders which Launchpad will be expecting. Don't skip any of them!
-The folder structure you need to create looks like this (folders are blue):
+The folder structure you need to create looks like this (folders are blue). Don't create the "ftp" folder - that's the root folder of your FTP server:
 ![Serverside Folder Structure](http://i.imgur.com/2rdvMrC.png)
+
+When you're done, your root should have the folders "game" and "launcher" in it.
