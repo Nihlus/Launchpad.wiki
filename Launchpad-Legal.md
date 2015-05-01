@@ -1,4 +1,6 @@
-Legal stuff! It can be a real nightmare sometimes. Without further ado, here's what you can and can't do:
+Legal stuff! It can be a real nightmare sometimes. If you have any questions which are not answered here, please contact me at <jarl.gullberg@gmail.com>.
+
+Without further ado, here's what you can and can't do:
 
 Human-readable version:
 * You may edit Launchpad as much as you want to.
