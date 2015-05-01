@@ -20,7 +20,7 @@ In the launcher config, we have three primary sections. Each one of these contai
 
 #### Local
 ##### LauncherVersion (System.Version)
-The launcher's version. This value is read-only, and is reset to the version set in the assembly each startup. This is the version that the launcher compares against when checking for updates to itself.  
+The launcher's version. This value is read-only, and is reset to the version set in the source code each startup. This is the version that the launcher compares against when checking for updates to itself.  
   
 ##### GameName (String)
 The name of the installed game. This value is used to find the executable (which is assumed to be named the same as the game), and is also displayed in the window title of the launcher.  
