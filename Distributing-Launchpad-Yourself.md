@@ -1,0 +1,1 @@
+STUB: Set bOfficialUpdates to false and place a full build of Launchpad in launcher/bin. It'll download and replace everything if the version changes. Do not place a Config folder in the bin folder, or it will reset your clients configs.
