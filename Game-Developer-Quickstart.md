@@ -187,5 +187,5 @@ You should now have a fully functioning copy of Launchpad, ready to distribute t
 
 
 ##### Further Reading:
-[[Distributing Launchpad on Debian|deb-dist]]
-[[Distributing Launchpad on Windows|win-dist]]
+[[Distributing Launchpad on Debian|Distributing-Launchpad-on-Debian]]
+[[Distributing Launchpad on Windows|Distributing-Launchpad-on-Windows]]
