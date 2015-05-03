@@ -1,1 +1,1 @@
-STUB:
+STUB: Use provided Inno Setup script, make sure GTK# is included.
