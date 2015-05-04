@@ -15,7 +15,7 @@ Throughout this article, you will encounter some tags where I intend you to repl
     
   
 ## Summary
-Your package should be constructed as a normal C# mono package, with an execution script in /usr/bin and the actual binaries in /usr/lib/<GameName>/. You must, unconditionally, include the *.dll.config files generated when building in Debug mode - without them, Launchpad can't find the proper local .so files.
+Your package should be constructed as a normal C# mono package, with an execution script in /usr/bin and the actual binaries in /usr/lib/\<GameName\>/. You must, unconditionally, include the *.dll.config files generated when building in Debug mode - without them, Launchpad can't find the proper local .so files.
 
 Launchpad depends on the following packages:
 * mono-complete
@@ -38,10 +38,10 @@ A short intro to Debian package files - Debian packages are, essentially, archiv
   
 Your package contains this folder structure:
 
-    /usr/lib/GreatGame/
-    /usr/bin/greatgame
-    /usr/share/applications/greatgame.desktop
-    /usr/share/pixmaps/GreatGame_Icon.ico
+    /usr/lib/<GameName>/
+    /usr/bin/<gamename>
+    /usr/share/applications/<gamename>.desktop
+    /usr/share/pixmaps/<gamename>_Icon.ico
 
 If you were to install this package, those exact files and folders would be copied over to the root filesystem. There, they will merge with already existing files and folders, placing your game exactly where you want it. It's very simple, and very clever.  
   
@@ -66,11 +66,11 @@ The DEBIAN folder will contain the metadata for our package - the maintainer, th
     /usr/share/applications
     /usr/share/pixmaps
 
-Place your compiled and configured build of Launchpad into /usr/lib/<GameName> so that Launchpad.exe is on its root level.
+Place your compiled and configured build of Launchpad into /usr/lib/\<GameName\> so that Launchpad.exe is on its root level.
 
 ![Package Tree](http://i.imgur.com/5H18ipB.png)
 
-Now, move to /usr/bin and create an empty document named "<gamename>" - it should have no extension. Open its properties and make sure it's set as executable - file permissions carry over when installing packages, and this will be the script that starts up Launchpad.
+Now, move to /usr/bin and create an empty document named "\<gamename\>" - it should have no extension. Open its properties and make sure it's set as executable - file permissions carry over when installing packages, and this will be the script that starts up Launchpad.
 
 Open up the file and enter this simple bash script:
 
@@ -80,9 +80,9 @@ Open up the file and enter this simple bash script:
 
 This script, when executed, will move to the folder where Launchpad is installed and start it. Of course, if you've changed the name of the assembly, you'll need to edit that as well. After this, save and close the file.
 
-Moving on, we need to create a desktop item for your game. If we don't, it'll only be executable as a console command which is rarely desirable for a video game. If you have a nice icon for your game, head over to /usr/share/pixmaps and drop it there. For simplicity's sake, name it "<gamename>_Icon.ico". Having an ico is not mandatory - PNG files work as well, but can sometimes have scaling issues.
+Moving on, we need to create a desktop item for your game. If we don't, it'll only be executable as a console command which is rarely desirable for a video game. If you have a nice icon for your game, head over to /usr/share/pixmaps and drop it there. For simplicity's sake, name it "\<gamename\>_Icon.ico". Having an ico is not mandatory - PNG files work as well, but can sometimes have scaling issues.
 
-Now, go to /usr/share/applications and create a new empty document. Name it "<gamename>.desktop" and open it. This is where we will define some information about the game for the operating system, such as name, icon, category and what to execute.
+Now, go to /usr/share/applications and create a new empty document. Name it "\<gamename\>.desktop" and open it. This is where we will define some information about the game for the operating system, such as name, icon, category and what to execute.
 
 Place this into the file:
 
