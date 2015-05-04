@@ -1,8 +1,8 @@
 Distributing Launchpad on Debian is most easily done through a .deb package. When creating such a package, there are a few important points you should be aware of.
 
-This article will be written from the perspective of a user who has never created a debian package before. If you are an experienced user, you can skip to the summary.  
+This article is written and intended for novice users who have no experience with packaging applications for Debian. If you are an experienced user, you can skip to the summary.  
 
-Throughout this article, you will encounter these few tags where I intend you to replace it with something more useful to you. Please, don't leave any of them unchanged. It'll break stuff!
+Throughout this article, you will encounter some tags where I intend you to replace it with something else. Please, don't leave any of them unchanged. It'll break stuff!
 
     <GameName> - The name of your game as you would usually capitalize it.
     <gamename> - The name of your game in lower case.
