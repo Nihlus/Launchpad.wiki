@@ -1,6 +1,6 @@
 Distributing Launchpad on Debian is most easily done through a .deb package. When creating such a package, there are a few important points you should be aware of.
 
-This article is written and intended for novice users who have no experience with packaging applications for Debian. If you are an experienced user, you can skip to the summary.  
+This article is written and intended for novice users who have no experience with packaging applications for Debian. If you are an experienced user, you can just read the summary.  
 
 Throughout this article, you will encounter some tags where I intend you to replace it with something else. Please, don't leave any of them unchanged. It'll break stuff!
 
@@ -14,6 +14,20 @@ Throughout this article, you will encounter some tags where I intend you to repl
     <ContactEmail> - An email address where customers can receive support from you.
     
   
+## Summary
+Your package should be constructed as a normal C# mono package, with an execution script in /usr/bin and the actual binaries in /usr/lib/<GameName>/. You must, unconditionally, include the *.dll.config files generated when building in Debug mode - without them, Launchpad can't find the proper local .so files.
+
+Launchpad depends on the following packages:
+* mono-complete
+* libwebkitgtk-dev
+* libwebkit-cil-dev
+* libnotify-cil-dev
+
+Add any dependencies that you may have added if you're distributing a custom build of Launchpad.
+
+A sample package can be downloaded here: [launchpad-0.1.0-all.deb](https://dl.dropboxusercontent.com/u/35498755/Launchpad/Packaging%20Examples/launchpad-0.1.0-all.deb
+)
+
 ## Creating a .deb package
 ##### Files
 First of all, you're going to need a complete and configured build of Launchpad. You should, at this point, have downloaded or built it from source and filled out the launcher's config.  
@@ -126,17 +140,3 @@ You should get an output similar to this:
 If you get an error, verify that your control file is properly formatted. If everything went well, you've successfully packaged your file! You can now distribute the resulting file to your users as you see fit. The launcher will keep itself and your game updated.
 
 ![Packaging Success](http://i.imgur.com/6UT7Oi2.png)
-
-#### Summary
-Your package should be constructed as a normal C# mono package, with an execution script in /usr/bin and the actual binaries in /usr/lib/<GameName>/. You must, unconditionally, include the *.dll.config files generated when building in Debug mode - without them, Launchpad can't find the proper local .so files.
-
-Launchpad depends on the following packages:
-* mono-complete
-* libwebkitgtk-dev
-* libwebkit-cil-dev
-* libnotify-cil-dev
-
-Add any dependencies that you may have added if you're distributing a custom build of Launchpad.
-
-A sample package can be downloaded here: [launchpad-0.1.0-all.deb](https://dl.dropboxusercontent.com/u/35498755/Launchpad/Packaging%20Examples/launchpad-0.1.0-all.deb
-)
