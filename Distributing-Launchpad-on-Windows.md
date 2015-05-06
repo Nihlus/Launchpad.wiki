@@ -57,7 +57,7 @@ Additionally, you should not change the MyAppVersion define - this is the versio
     
 After these values comes a few lines of Setup configurations. Here, you need only alter this line:
 
-    OutputDir=C:\\Users\\Jarl\\Desktop
+    OutputDir=C:\Users\Jarl\Desktop
 
 Change this to something more meaningful, like your desktop or your working directory.
 
