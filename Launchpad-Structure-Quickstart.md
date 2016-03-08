@@ -5,14 +5,15 @@ camelCase for variables.
 PascalCase for fields and class member variables.  
 NO HUNGARIAN NOTATION.  
 Allman style for braces.  
-Don't be afraid of long variable names, as long as they are descriptive.
-Never have UI code outside of platform-specific code.
-Always include the standard GPLv3 header.
-Always place a space after the standard GPLv3 header.
-Always place a space after the slashes in a comment, like this:
-    // Good
-    //bad
-Use tabs instead of spaces when indenting
+Don't be afraid of long variable names, as long as they are descriptive.  
+Never have UI code outside of platform-specific code.  
+Always include the standard GPLv3 header.  
+Always place a space after the standard GPLv3 header.  
+Always place a space after the slashes in a comment, like this:  
+`    // Good`
+    `//bad`
+Use tabs instead of spaces when indenting  
+
 ### Architecture
 Platform-specific UI which is switched on in the entry method.
 Platform-independent backend which provides functionality.
