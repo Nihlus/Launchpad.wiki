@@ -10,8 +10,8 @@ Never have UI code outside of platform-specific code.
 Always include the standard GPLv3 header.  
 Always place a space after the standard GPLv3 header.  
 Always place a space after the slashes in a comment, like this:  
-`// Good  
- //bad`  
+    `// Good`  
+    `//bad`  
 Use tabs instead of spaces when indenting  
 
 ### Architecture
