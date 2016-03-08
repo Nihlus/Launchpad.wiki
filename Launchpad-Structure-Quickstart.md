@@ -1,10 +1,10 @@
 STUB:
 
 ### Style Guidelines
-camelCase for variables.
-PascalCase for fields and class member variables.
-NO HUNGARIAN NOTATION.
-Allman style for braces.
+camelCase for variables.  
+PascalCase for fields and class member variables.  
+NO HUNGARIAN NOTATION.  
+Allman style for braces.  
 Don't be afraid of long variable names, as long as they are descriptive.
 Never have UI code outside of platform-specific code.
 Always include the standard GPLv3 header.
