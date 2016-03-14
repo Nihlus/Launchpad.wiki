@@ -25,7 +25,7 @@ Launchpad depends on the following packages:
 
 Add any dependencies that you may have added if you're distributing a custom build of Launchpad.
 
-A sample package can be downloaded here: [launchpad-0.1.0-all.deb](http://directorate.asuscomm.com/files/public/Launchpad/Packaging%20Examples/launchpad-0.1.0-all.deb
+A sample package can be downloaded here: [launchpad-0.1.2-all.deb](http://directorate.asuscomm.com/files/public/Launchpad/Packaging%20Examples/launchpad-0.1.2-all.deb
 )
 
 ## Creating a .deb package
