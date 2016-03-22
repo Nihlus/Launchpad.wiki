@@ -153,6 +153,8 @@ What we're doing here is creating a changelog for your game! The changelog is a 
 
 You can download a very simple sample changelog here: ftp://directorate.asuscomm.com/launcher/changelog.html
 
+This changelog will only display the raw HTML in the launcher, so you may also optionally set a changelog url in the configuration file, which will load it with full CSS theming.
+
 
 ##2. Setting up Launchpad
 Our final step is to get a working copy of Launchpad hooked up to the server. If you download a prepackaged binary version of Launchpad, you can start editing the config files right away. If you compiled it from source, start it and say no to the startup dialog - it'll generate the config files for you.
