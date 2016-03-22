@@ -166,22 +166,42 @@ Open the folder named "Config" in Launchpad's folder. Inside it, you will find a
 Opening the file, you should find something matching or at least very close to this:
 
     [Local]
-    LauncherVersion = 0.1.0
+    LauncherVersion = 0.2.0.34080
     GameName = LaunchpadExample
     SystemTarget = Linux
-    GUID = 514385b1-5624-4b89-a158-6f2d4509fef7
+    GUID = 8637b68e-95c3-1941-b34b-7663ea148028
 
     [Remote]
-    FTPUsername = anonymous
-    FTPPassword = anonymous
-    FTPUrl = ftp://directorate.asuscomm.com
+    ChangelogURL = http://directorate.asuscomm.com/launchpad/changelog/changelog.html
+    Protocol = FTP
+    FileRetries = 2
+    Username = anonymous
+    Password = anonymous
 
+    [FTP]
+    URL = ftp://directorate.asuscomm.com
+    
+    [HTTP]
+    URL = http://directorate.asuscomm.com/launchpad
+    
+    [BitTorrent]
+    Magnet = 
+    
     [Launchpad]
     bOfficialUpdates = true
+    bAllowAnonymousStats = true
 
 In Local, change GameName to the name of your game and SystemTarget to whichever platform you are targeting (Win64, if you're following this guide). Leave the other settings as they are.
 
-In Remote, you should only need to change the FTPUrl setting to point to your server. Make sure the URL begins with ftp://, or the launcher will be sad at your shenanigans.
+In Remote, you should only need to change username and password to whatever your remote patching service requires. If it's open, just leave it as is.
+
+In the future, more protocols other than FTP will be supported, but leave it as is for now. You can change FileRetries if you'd like - that's the number of times the launcher will try to redownload a broken file.
+
+In FTP, set the URL to your FTP server. Make sure it begins with ftp://, otherwise the launcher will cry tears of sorrow because it can't talk with its new friend.
+
+The HTTP & BitTorrent don't do anything at the moment.
+
+In Launchpad, you can optionally turn off official updates of the launcher. This means you'll need to host your own copy of any new versions of the launcher, which may be beneficial if you're editing the source code to better fit your game. You can also turn off anonymous usage stats here, but I'd really appreciate it if you let it be on. It lets me know how many people use the launcher, and what games people are playing :) If you want to know more about what stats I collect, have a look at [[Usage Stats|Usage-Stats]].
 
 Save and close the file.
 
