@@ -124,7 +124,7 @@ Next, we need to generate a manifest for your game.
 
 The purpose of the manifest is to provide a way for the launcher to know what should and shouldn't be in a complete installation of your game by way of relative paths, MD5 hashes and size data. It will download everything in the manifest as a local installation for your customer.
 
-To generate a manifest, download this little app: [Launcher Utilities](http://directorate.asuscomm.com/files/public/Launchpad/Utilities/LaunchpadUtilities.exe)
+To generate a manifest, download this little app: [Launcher Utilities](http://directorate.asuscomm.com/files/public/Launchpad/Utilities/LaunchpadUtilities.zip)
 
 Open it up. You should see a simple interface where you can choose a folder. Select the folder containing your game binaries and GameVersion.txt. Keep in mind that once you've generated the manifest, you can't add files to this folder.
 
