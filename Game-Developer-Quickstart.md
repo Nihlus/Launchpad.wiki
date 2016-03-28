@@ -128,6 +128,8 @@ To generate a manifest, download this little app: [Launcher Utilities](http://di
 
 Open it up. You should see a simple interface where you can choose a folder. Select the folder containing your game binaries and GameVersion.txt. Keep in mind that once you've generated the manifest, you can't add files to this folder.
 
+![Launchpad-Utilities (GTK# on Linux)](https://i.imgur.com/UFut4Hv.png "Launchpad-Utilites (GTK# on Linux)")
+
 Hit OK, and the manifest should start generating. It will end up as two files on the same level as your game folder.
 
     .
