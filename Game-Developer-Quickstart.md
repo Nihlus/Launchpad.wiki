@@ -128,14 +128,14 @@ To generate a manifest, download this little app: [Launcher Utilities](http://di
 
 Open it up. You should see a simple interface where you can choose a folder. Select the folder containing your game binaries and GameVersion.txt. Keep in mind that once you've generated the manifest, you can't add files to this folder.
 
-![Launchpad-Utilities (GTK# on Linux)](https://i.imgur.com/UFut4Hv.png "Launchpad-Utilites (GTK# on Linux)")
+![Launchpad-Utilities (GTK# on Linux)](https://i.imgur.com/ImmGT8a.png "Launchpad-Utilites (GTK# on Linux)")
 
 Hit OK, and the manifest should start generating. It will end up as two files on the same level as your game folder.
 
     .
     <YourGameFolder>
-    LauncherManifest.txt
-    LauncherManifest.checksum
+    GameManifest.txt
+    GameManifest.checksum
 
 
 You now have everything you need to upload your game! 
@@ -195,13 +195,15 @@ Opening the file, you should find something matching or at least very close to t
 
 In Local, change GameName to the name of your game and SystemTarget to whichever platform you are targeting (Win64, if you're following this guide). Leave the other settings as they are.
 
-In Remote, you should only need to change username and password to whatever your remote patching service requires. If it's open, just leave it as is.
+In Remote, you should only need to change username and password to whatever your remote patching service requires. If it's open, just leave it as is. 
 
-In the future, more protocols other than FTP will be supported, but leave it as is for now. You can change FileRetries if you'd like - that's the number of times the launcher will try to redownload a broken file.
+In the future, more protocols other than FTP and HTTP will be supported. Select whichever one suits you best - the feature set is exactly the same. HTTP does support HTTPS, which may be interesting if you want better security. You can change FileRetries if you'd like - that's the number of times the launcher will try to redownload a broken file.
 
 In FTP, set the URL to your FTP server. Make sure it begins with ftp://, otherwise the launcher will cry tears of sorrow because it can't talk with its new friend.
 
-The HTTP & BitTorrent don't do anything at the moment.
+In HTTP, if you've set the Protocol in Remote to be HTTP, set the URL where your launchpad serverside folder structure resides. This would be the root path where the two folders "game" and "launcher" are.
+
+BitTorrent doesn't do anything at the moment.
 
 In Launchpad, you can optionally turn off official updates of the launcher. This means you'll need to host your own copy of any new versions of the launcher, which may be beneficial if you're editing the source code to better fit your game. You can also turn off anonymous usage stats here, but I'd really appreciate it if you let it be on. It lets me know how many people use the launcher, and what games people are playing :) If you want to know more about what stats I collect, have a look at [[Usage Stats|Usage-Stats]].
 
