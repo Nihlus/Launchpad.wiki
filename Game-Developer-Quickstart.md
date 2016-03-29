@@ -149,7 +149,7 @@ Finally, create a file named ".provides" in the platform directory. Without it, 
 ### Final touches
 You're almost done - props for sticking with me this far!
 Head into /launcher - it should be right next to /game. Inside it, you'll find a single folder - "bin".
-If you plan on distributing your own version of Launchpad to your users (perhaps with some additional code, a stylized UI, a login system etc), this is where you'll be placing files. You can read more about that in [[Distributing Launchpad Yourself|Distributing-Launchpad-Yourself]].
+If you plan on distributing your own version of Launchpad to your users (perhaps with some additional code, a stylized UI, a login system etc), this is where you'll be placing files. You can read more about that in [[Distributing a Custom Build of Launchpad|Distributing-a-custom-build-of-Launchpad].
 
 What we're doing here is creating a changelog for your game! The changelog is a .html file which resides next to this bin folder. You can put anything in it, and it'll automatically be shown to your users in the launcher. Neat!
 
