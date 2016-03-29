@@ -130,7 +130,7 @@ Open it up. You should see a simple interface where you can choose a folder. Sel
 
 ![Launchpad-Utilities (GTK# on Linux)](https://i.imgur.com/ImmGT8a.png "Launchpad-Utilites (GTK# on Linux)")
 
-Hit OK, and the manifest should start generating. It will end up as two files on the same level as your game folder.
+Hit "Generate Game Manifest", and the manifest should start generating. It will end up as two files on the same level as your game folder.
 
     .
     <YourGameFolder>
