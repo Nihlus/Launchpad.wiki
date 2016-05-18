@@ -2,7 +2,7 @@ So, you're a game developer who wants to dive right into using Launchpad to depl
 
 ## Prelaunch Checklist
 Let's begin with a quick inventory of things you'll need before we begin.
-* Launchpad binaries ([Download](http://directorate.asuscomm.com/files/public/Launchpad/Binaries/launchpad-0.2.3.37876.zip) or compile from source)
+* Launchpad binaries ([Download](http://directorate.asuscomm.com/files/public/Launchpad/Binaries/launchpad-0.2.3.42349.zip) or compile from source)
 * A copy of your game, ready to be deployed to your customers
 * An internet-connected server (preferrably Debian-based. Any will do, but it's easier that way)
 * A dynamic DNS URL or a static public IP address
