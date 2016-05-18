@@ -6,6 +6,7 @@ Let's begin with a quick inventory of things you'll need before we begin.
 * A copy of your game, ready to be deployed to your customers
 * An internet-connected server (preferrably Debian-based. Any will do, but it's easier that way)
 * A dynamic DNS URL or a static public IP address
+* If you're on Windows: [GTK# for Windows](http://www.mono-project.com/download/#download-win) installed
 
 Once you have all of these things, we can begin setting you up with a live copy of Launchpad.
 
