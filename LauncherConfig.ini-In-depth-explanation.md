@@ -14,6 +14,7 @@ In this article, we'll go over each key in the Launcher's config.
 	FileRetries = 2
 	Username = anonymous
 	Password = anonymous
+	BufferSize = 8192
 
 	[FTP]
 	URL = ftp://192.168.1.101
@@ -67,6 +68,9 @@ The username which is used to authenticate with the patching server. You can usu
 
 ##### Password (String)
 The password for the username specified above. You can usually leave this as anonymous for the same reasons as above.
+
+##### BufferSize (UInt32)
+The size of the download buffer. Tweaking this value can improve download speeds depending on the bandwidth of your server.
 
 #### FTP
 ##### URL (URL)
