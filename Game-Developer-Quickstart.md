@@ -2,7 +2,7 @@ So, you're a game developer who wants to dive right into using Launchpad to depl
 
 ## Prelaunch Checklist
 Let's begin with a quick inventory of things you'll need before we begin.
-* Launchpad binaries ([Download](http://directorate.asuscomm.com/files/public/Launchpad/download.php?format=zip) or compile from source. It is **highly** recommended that you build from source if you want full control)
+* Launchpad binaries ([Download](http://sharkman.asuscomm.com/files/public/Launchpad/download.php?format=zip) or compile from source. It is **highly** recommended that you build from source if you want full control)
 * A copy of your game, ready to be deployed to your customers
 * An internet-connected server (preferrably Debian-based. Any will do, but it's easier that way)
 * A dynamic DNS URL or a static public IP address
@@ -125,7 +125,7 @@ Next, we need to generate a manifest for your game.
 
 The purpose of the manifest is to provide a way for the launcher to know what should and shouldn't be in a complete installation of your game by way of relative paths, MD5 hashes and size data. It will download everything in the manifest as a local installation for your customer.
 
-To generate a manifest, download this little app: [Launcher Utilities](http://directorate.asuscomm.com/files/public/Launchpad/Utilities/LaunchpadUtilities.zip)
+To generate a manifest, download this little app: [Launcher Utilities](http://sharkman.asuscomm.com/files/public/Launchpad/Utilities/LaunchpadUtilities.zip)
 
 Open it up. You should see a simple interface where you can choose a folder. Select the folder containing your game binaries and GameVersion.txt. Keep in mind that once you've generated the manifest, you can't add files to this folder.
 
@@ -154,7 +154,7 @@ If you plan on distributing your own version of Launchpad to your users (perhaps
 
 What we're doing here is creating a changelog for your game! The changelog is a .html file which resides next to this bin folder. You can put anything in it, and it'll automatically be shown to your users in the launcher. Neat!
 
-You can download a very simple sample changelog here: ftp://directorate.asuscomm.com/launcher/changelog.html
+You can download a very simple sample changelog here: ftp://sharkman.asuscomm.com/launcher/changelog.html
 
 This changelog will only display the raw HTML in the launcher, so you may also optionally set a changelog url in the configuration file, which will load it with full CSS theming.
 
@@ -175,17 +175,17 @@ Opening the file, you should find something matching or at least very close to t
     GUID = 8637b68e-95c3-1941-b34b-7663ea148028
 
     [Remote]
-    ChangelogURL = http://directorate.asuscomm.com/launchpad/changelog/changelog.html
+    ChangelogURL = http://sharkman.asuscomm.com/launchpad/changelog/changelog.html
     Protocol = FTP
     FileRetries = 2
     Username = anonymous
     Password = anonymous
 
     [FTP]
-    URL = ftp://directorate.asuscomm.com
+    URL = ftp://sharkman.asuscomm.com
     
     [HTTP]
-    URL = http://directorate.asuscomm.com/launchpad
+    URL = http://sharkman.asuscomm.com/launchpad
     
     [BitTorrent]
     Magnet = 
