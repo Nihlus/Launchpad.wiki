@@ -6,7 +6,6 @@ Let's begin with a quick inventory of things you'll need before we begin.
 * A copy of your game, ready to be deployed to your customers
 * An internet-connected server (preferrably Debian-based. Any will do, but it's easier that way)
 * A dynamic DNS URL or a static public IP address
-* If you're on Windows: [GTK# for Windows](http://www.mono-project.com/download/#download-win) installed
 
 Once you have all of these things, we can begin setting you up with a live copy of Launchpad.
 
@@ -149,15 +148,12 @@ Finally, create a file named ".provides" in the platform directory. Without it, 
 
 ### Final touches
 You're almost done - props for sticking with me this far!
-Head into /launcher - it should be right next to /game. Inside it, you'll find a single folder - "bin".
-If you plan on distributing your own version of Launchpad to your users (perhaps with some additional code, a stylized UI, a login system etc), this is where you'll be placing files. You can read more about that in [[Distributing a Custom Build of Launchpad|Distributing-a-custom-build-of-Launchpad].
+Head into /launcher - it should be right next to /game. Inside it, you'll find a single folder - `bin`.
+If you plan on distributing your own version of Launchpad to your users (perhaps with some additional code, a stylized UI, a login system etc), `bin` is where you'll be placing files. You can read more about that in [[Distributing a Custom Build of Launchpad|Distributing-a-custom-build-of-Launchpad].
 
-What we're doing here is creating a changelog for your game! The changelog is a .html file which resides next to this bin folder. You can put anything in it, and it'll automatically be shown to your users in the launcher. Neat!
+What we're doing noow is creating a changelog for your game! The changelog is a text file named `changelog.pango` using [Pango Markup](https://developer.gnome.org/pygtk/stable/pango-markup-language.html) formatting, placed next to this `bin` folder. You can put anything in it, and it'll automatically be shown to your users in the launcher. Neat!
 
-You can download a very simple sample changelog here: ftp://sharkman.asuscomm.com/launcher/changelog.html
-
-This changelog will only display the raw HTML in the launcher, so you may also optionally set a changelog url in the configuration file, which will load it with full CSS theming.
-
+You can download a very simple sample changelog here: ftp://sharkman.asuscomm.com/launcher/changelog.pango
 
 ##2. Setting up Launchpad
 Our final step is to get a working copy of Launchpad hooked up to the server. If you download a prepackaged binary version of Launchpad, you can start editing the config files right away. If you compiled it from source, start it and say no to the startup dialog - it'll generate the config files for you.
@@ -168,45 +164,34 @@ Open the folder named "Config" in Launchpad's folder. Inside it, you will find a
 
 Opening the file, you should find something matching or at least very close to this:
 
-    [Local]
-    LauncherVersion = 0.2.3.37876
-    GameName = LaunchpadExample
-    SystemTarget = Linux
-    GUID = 8637b68e-95c3-1941-b34b-7663ea148028
+```ini
 
-    [Remote]
-    ChangelogURL = http://sharkman.asuscomm.com/launchpad/changelog/changelog.html
-    Protocol = FTP
-    FileRetries = 2
-    Username = anonymous
-    Password = anonymous
+[Launcher]
+ChangelogAddress=http://sharkman.asuscomm.com/launchpad/changelog/changelog.html
+SystemTarget=Linux
 
-    [FTP]
-    URL = ftp://sharkman.asuscomm.com
-    
-    [HTTP]
-    URL = http://sharkman.asuscomm.com/launchpad
-    
-    [BitTorrent]
-    Magnet = 
-    
-    [Launchpad]
-    bOfficialUpdates = true
-    bAllowAnonymousStats = true
+[Local]
+UseOfficialUpdates=true
 
-In Local, change GameName to the name of your game and SystemTarget to whichever platform you are targeting (Win64, if you're following this guide). Leave the other settings as they are.
+[Game]
+Name=LaunchpadExample
+ExecutablePath=LaunchpadExample/Binaries/Linux/LaunchpadExample
 
-In Remote, you should only need to change username and password to whatever your remote patching service requires. If it's open, just leave it as is. 
+[Remote]
+Address=ftp://sharkman.asuscomm.com/
+Username=anonymous
+Password=anonymous
+FileDownloadRetries=2
+FileDownloadBufferSize=8192
+```
 
-In the future, more protocols other than FTP and HTTP will be supported. Select whichever one suits you best - the feature set is exactly the same. HTTP does support HTTPS, which may be interesting if you want better security. You can change FileRetries if you'd like - that's the number of times the launcher will try to redownload a broken file.
+In `Game`, change `Name` to the name of your game. In `Launcher`, change `SystemTarget` to whichever platform you are targeting (Win64, if you're following this guide). Leave the other settings as they are.
 
-In FTP, set the URL to your FTP server. Make sure it begins with ftp://, otherwise the launcher will cry tears of sorrow because it can't talk with its new friend.
+In `Remote`, you should only need to change username and password to whatever your remote patching service requires. If it allows anonymous logins, just leave it as is. `Address` needs to be set to your server's location - the protocol that prefixes the address will determine the protocol the launcher uses to connect. That is, an address like the one above will use the `FTP` protocol, while one prefixed with `http://` or `https://` will use `HTTP`.
 
-In HTTP, if you've set the Protocol in Remote to be HTTP, set the URL where your launchpad serverside folder structure resides. This would be the root path where the two folders "game" and "launcher" are.
+In the future, more protocols other than `FTP` and `HTTP` will be supported. Select whichever one suits you best - the feature set is exactly the same. `HTTP` does support `HTTPS`, which may be interesting if you want better security. You can change `FileDownloadRetries` if you'd like - that's the number of times the launcher will try to redownload a broken file.
 
-BitTorrent doesn't do anything at the moment.
-
-In Launchpad, you can optionally turn off official updates of the launcher. This means you'll need to host your own copy of any new versions of the launcher, which may be beneficial if you're editing the source code to better fit your game. You can also turn off anonymous usage stats here, but I'd really appreciate it if you let it be on. It lets me know how many people use the launcher, and what games people are playing :) If you want to know more about what stats I collect, have a look at [[Usage Stats|Usage-Stats]].
+In `Launcher`, you can optionally turn off official updates of the launcher. This means you'll need to host your own copy of any new versions of the launcher, which may be beneficial if you're editing the source code to better fit your game.
 
 Save and close the file.
 
