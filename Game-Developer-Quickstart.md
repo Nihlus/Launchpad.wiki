@@ -175,7 +175,7 @@ UseOfficialUpdates=true
 
 [Game]
 Name=LaunchpadExample
-ExecutablePath=LaunchpadExample/Binaries/Linux/LaunchpadExample
+ExecutablePath=GameFolder\Game\Target\Game.exe 
 
 [Remote]
 Address=ftp://sharkman.asuscomm.com/
