@@ -25,11 +25,6 @@ In this article, we'll go over each key in the Launcher's config.
 	[BitTorrent]
 	Magnet = 
 
-	[Launchpad]
-	bOfficialUpdates = true
-	bAllowAnonymousStats = true
-
-
 In the launcher config, we have three primary sections. Each one of these contains one or more options which are used by the launcher to talk to the file server, query for updates and report back home.
 
 #### Local
@@ -79,10 +74,3 @@ The URL pointing to the base directory of the launcher on your patching server. 
 #### HTTP
 ##### URL (URL)
 The URL pointing to the base directory of the launcher on your patching server. For the FTP protocol, this should be prefixed with `http://`.
-
-#### Launchpad
-##### bOfficialUpdates (Boolean)
-Determines if the launcher should check its version against the official Launchpad server and download updates from there. If it's set to false, it instead checks against the provided FTP server - that means that you have to provide both installation packages and versioning!
-
-##### bAllowAnonymousStats (Boolean)
-Determines whether or not the launcher is allowed to send anonymous stats to me, the developer. This option collects the system type the launcher is running on, the launcher version, the user GUID and the game GUID.
