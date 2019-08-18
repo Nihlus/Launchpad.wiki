@@ -2,7 +2,7 @@ So, you're a game developer who wants to dive right into using Launchpad to depl
 
 ## Prelaunch Checklist
 Let's begin with a quick inventory of things you'll need before we begin.
-* Launchpad binaries ([Download](http://sharkman.asuscomm.com/files/public/Launchpad/download.php?format=zip) or compile from source. It is **highly** recommended that you build from source if you want full control)
+* Launchpad binaries (Launchpad no longer provides prebuilt binaries. You will need to download the sources and compile them.)
 * A copy of your game, ready to be deployed to your customers
 * An internet-connected server (preferrably Debian-based. Any will do, but it's easier that way)
 * A dynamic DNS URL or a static public IP address
@@ -124,9 +124,7 @@ Next, we need to generate a manifest for your game.
 
 The purpose of the manifest is to provide a way for the launcher to know what should and shouldn't be in a complete installation of your game by way of relative paths, MD5 hashes and size data. It will download everything in the manifest as a local installation for your customer.
 
-To generate a manifest, download this little app: [Launcher Utilities](http://sharkman.asuscomm.com/files/public/Launchpad/Utilities/LaunchpadUtilities.zip)
-
-Open it up. You should see a simple interface where you can choose a folder. Select the folder containing your game binaries and GameVersion.txt. Keep in mind that once you've generated the manifest, you can't add files to this folder.
+To generate a manifest, compile the utilities app, and open it up. You should see a simple interface where you can choose a folder. Select the folder containing your game binaries and GameVersion.txt. Keep in mind that once you've generated the manifest, you can't add files to this folder.
 
 ![Launchpad-Utilities (GTK# on Linux)](https://i.imgur.com/ImmGT8a.png "Launchpad-Utilites (GTK# on Linux)")
 
@@ -153,8 +151,6 @@ If you plan on distributing your own version of Launchpad to your users (perhaps
 
 What we're doing noow is creating a changelog for your game! The changelog is a text file named `changelog.pango` using [Pango Markup](https://developer.gnome.org/pygtk/stable/pango-markup-language.html) formatting, placed next to this `bin` folder. You can put anything in it, and it'll automatically be shown to your users in the launcher. Neat!
 
-You can download a very simple sample changelog here: ftp://sharkman.asuscomm.com/launcher/changelog.pango
-
 ##2. Setting up Launchpad
 Our final step is to get a working copy of Launchpad hooked up to the server. If you download a prepackaged binary version of Launchpad, you can start editing the config files right away. If you compiled it from source, start it and say no to the startup dialog - it'll generate the config files for you.
 
@@ -167,7 +163,7 @@ Opening the file, you should find something matching or at least very close to t
 ```ini
 
 [Launcher]
-ChangelogAddress=http://sharkman.asuscomm.com/launchpad/changelog/changelog.html
+ChangelogAddress=http://www.example.com/launchpad/changelog/changelog.html
 SystemTarget=Linux
 
 [Local]
@@ -178,7 +174,7 @@ Name=LaunchpadExample
 ExecutablePath=GameFolder\Game\Target\Game.exe 
 
 [Remote]
-Address=ftp://sharkman.asuscomm.com/
+Address=ftp://ftp.example.com/
 Username=anonymous
 Password=anonymous
 FileDownloadRetries=2
