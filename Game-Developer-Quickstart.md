@@ -151,7 +151,7 @@ If you plan on distributing your own version of Launchpad to your users (perhaps
 
 What we're doing now is creating a changelog for your game! The changelog is a text file named `changelog.pango` using [Pango Markup](https://developer.gnome.org/pygtk/stable/pango-markup-language.html) formatting, placed next to this `bin` folder. You can put anything in it, and it'll automatically be shown to your users in the launcher. Neat!
 
-##2. Setting up Launchpad
+## 2. Setting up Launchpad
 Our final step is to get a working copy of Launchpad hooked up to the server. If you download a prepackaged binary version of Launchpad, you can start editing the config files right away. If you compiled it from source, start it and say no to the startup dialog - it'll generate the config files for you.
 
 If you've followed this guide to the letter so far, there are only a few changes you need to make. Open up the folder with binaries.
