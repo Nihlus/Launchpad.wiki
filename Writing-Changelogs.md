@@ -1,4 +1,4 @@
-The changelog system uses Pango Markup to format and alter the visual layout of the text displayed in the changelog window. For reference, all available tags are listed [here](https://developer.gnome.org/pango/stable/PangoMarkupFormat.html).
+The changelog system uses Pango Markup to format and alter the visual layout of the text displayed in the changelog window. For reference, all available tags are listed [here](https://developer.gnome.org/pango/stable/pango-Markup.html).
 
 Here's a few things to note:
 
